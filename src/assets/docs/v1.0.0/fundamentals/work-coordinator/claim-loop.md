@@ -83,7 +83,7 @@ codeReferences:
   - src/Whizbang.Data.Postgres/Migrations/1800_TheInboxDrainDispatchesAStreamOnlyAsAPrefix.sql
   - src/Whizbang.Data.Postgres/Migrations/1801_TheStorePassWritesItsRowsInMessageIdOrder.sql
   - src/Whizbang.Data.Postgres/Migrations/1802_TheReOfferPassesOverAStreamThatWaitsForItsHead.sql
-  - src/Whizbang.Data.Postgres/Migrations/1980_TheOutboxReOfferPassesOverAStreamThatWaits.sql
+  - src/Whizbang.Data.Postgres/Migrations/1972_TheOutboxReOfferPassesOverAStreamThatWaits.sql
   - src/Whizbang.Data.Postgres/Migrations/1803_ALeasedInboxRowBehindAFailedOneIsReported.sql
   - src/Whizbang.Data.EFCore.Postgres/EFCoreWorkCoordinator.cs
   - src/Whizbang.Data.Postgres/Migrations/1500_AClaimPassesOverAStreamInFlightInOneProbe.sql
@@ -826,7 +826,7 @@ front of its rows. One poll passes over at most 1,000 waiting streams in each la
 stream, so a later poll reaches the others.
 {verified: InboxWaitingStreamsDoNotCrowdTheReOfferTests.AWaitingUrgentStream_DoesNotKeepALeasedDispatchableStreamFromTheDrainAsync, InboxWaitingStreamsDoNotCrowdTheReOfferTests.AWaitingUrgentStream_DoesNotKeepNewWorkFromBeingClaimedAndDispatchedAsync, InboxWaitingStreamsDoNotCrowdTheReOfferTests.WaitingCommands_DoNotKeepTheEventsOfTheirOwnBandFromTheDrainAsync, InboxWaitingStreamsDoNotCrowdTheReOfferTests.AStreamWithARowBeforeTheOneThatWaits_IsStillOfferedAsync, InboxWaitingStreamsDoNotCrowdTheReOfferTests.AWaitingStream_IsOfferedAgainOnceItsHeadIsDue_AndGoesOutInOrderAsync, InboxWaitingStreamsDoNotCrowdTheReOfferTests.MoreWaitingStreamsThanAWalkPassesOver_StillLeaveThePlaceToALaterLaneAsync}
 
-**The outbox re-offer passes over a waiting stream as well** (migration 1980,
+**The outbox re-offer passes over a waiting stream as well** (migration 1972,
 [#3365](https://github.com/whizbang-lib/whizbang/issues/3365)). The outbox drain's fetch returns nothing at or behind a
 pending row that this instance does not hold, for example a failed row waiting for its retry or a row another instance
 leases. So the claim offers a stream only when its first pending row is one this instance holds. A row parked for good, or
